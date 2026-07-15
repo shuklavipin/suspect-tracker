@@ -1,0 +1,15 @@
+.timeline { padding: 1rem; border: 1px solid var(--border-subtle); border-radius: .75rem; background: var(--surface-raised); box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / 15%); }
+h2 { margin: 0 0 .75rem; color: #f8fbff; font-size: 1rem; }
+p { margin: 0; color: var(--text-secondary); }
+.timeline__event { padding: .875rem 0; border-top: 1px solid var(--border-subtle); }
+.timeline__details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem 1rem; margin: 0; }
+.timeline__detail { min-width: 0; }
+dt { color: var(--text-secondary); font-size: .75rem; font-weight: 700; }
+dd { margin: .1875rem 0 0; overflow-wrap: anywhere; font-size: .875rem; }
+time { color: var(--text-primary); }
+.timeline__geofence--inside { color: #55e6a5; font-weight: 700; }
+.timeline__geofence--outside { color: var(--text-secondary); }
+
+@media (width < 42rem) {
+  .timeline__details { grid-template-columns: 1fr; }
+}

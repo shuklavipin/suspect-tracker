@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.map-panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 44rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--surface-raised);
+  box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / 20%);
+}
+
+.map-panel__message {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 500;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .5rem;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.map-panel__canvas {
+  width: 100%;
+  height: 44rem;
+  background: #0a1b2d;
+}
+
+:host ::ng-deep .map-marker-container {
+  background: transparent;
+  border: 0;
+}
+
+:host ::ng-deep .map-marker {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--marker-color);
+  box-shadow: 0 0.125rem 0.5rem rgb(16 24 40 / 35%);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+:host ::ng-deep .map-marker--crime {
+  border-radius: 0.5rem;
+}
+
+@media (width < 48rem) {
+  .map-panel, .map-panel__canvas { min-height: 30rem; height: 30rem; }
+}

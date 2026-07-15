@@ -1,0 +1,51 @@
+<form class="filters" [formGroup]="form" (ngSubmit)="apply()" aria-label="Investigation filters">
+  <label>
+    <span>Suspect</span>
+    <select formControlName="suspectId">
+      <option value="">All suspects</option>
+      @for (suspect of suspects(); track suspect.id) {
+        <option [value]="suspect.id">{{ suspect.name }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>From date</span>
+    <input type="date" formControlName="dateFrom">
+  </label>
+
+  <label>
+    <span>To date</span>
+    <input type="date" formControlName="dateTo">
+  </label>
+
+  <label>
+    <span>Crime type</span>
+    <select formControlName="crimeType">
+      <option value="">All crime types</option>
+      @for (crimeType of crimeTypes; track crimeType) {
+        <option [value]="crimeType">{{ crimeType }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Status</span>
+    <select formControlName="status">
+      <option value="">All statuses</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Search mobile number</span>
+    <input type="search" inputmode="numeric" formControlName="mobile" placeholder="e.g. 9876543210">
+  </label>
+
+  <div class="filters__actions">
+    <button type="submit">Apply</button>
+    <button type="button" class="filters__reset" (click)="reset()">Reset</button>
+  </div>
+</form>

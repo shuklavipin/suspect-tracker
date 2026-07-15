@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.investigation-dashboard {
+  min-height: 100vh;
+  padding: clamp(1rem, 2vw, 2rem);
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+.investigation-dashboard__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100%, 100rem);
+  margin: 0 auto 1.25rem;
+}
+
+.investigation-dashboard__eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent-emphasis);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #f8fbff;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.investigation-dashboard__header p:not(.investigation-dashboard__eyebrow) {
+  margin: 1rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.investigation-dashboard__status {
+  flex: 0 0 auto;
+  padding: .5rem .75rem;
+  border: 1px solid rgb(38 202 129 / 35%);
+  border-radius: 999px;
+  background: rgb(38 202 129 / 10%);
+  color: #79e7b3;
+  font-size: .8125rem;
+  font-weight: 700;
+}
+
+.investigation-dashboard__status span { color: #26ca81; }
+.investigation-dashboard__filters,
+.investigation-dashboard__workspace,
+.investigation-dashboard__summary { width: min(100%, 100rem); margin-inline: auto; }
+.investigation-dashboard__workspace {
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(32rem, 1fr) minmax(20rem, 25rem);
+  grid-template-areas: 'suspects map timeline';
+  gap: 1rem;
+  align-items: stretch;
+  margin-top: 1rem;
+}
+.investigation-dashboard__suspects { grid-area: suspects; }
+.investigation-dashboard__map { grid-area: map; min-width: 0; }
+.investigation-dashboard__timeline { grid-area: timeline; min-width: 0; }
+.investigation-dashboard__summary { margin-top: 1rem; }
+.investigation-dashboard__suspects,
+.investigation-dashboard__timeline { max-height: 44rem; overflow: auto; }
+
+@media (width < 76rem) {
+  .investigation-dashboard__workspace {
+    grid-template-columns: minmax(16rem, .8fr) minmax(0, 1.4fr);
+    grid-template-areas: 'suspects map' 'timeline timeline';
+  }
+  .investigation-dashboard__timeline { max-height: 28rem; }
+}
+
+@media (width < 48rem) {
+  .investigation-dashboard__header { align-items: start; flex-direction: column; }
+  .investigation-dashboard__workspace { grid-template-columns: 1fr; grid-template-areas: 'map' 'suspects' 'timeline'; }
+  .investigation-dashboard__suspects,
+  .investigation-dashboard__timeline { max-height: none; overflow: visible; }
+}

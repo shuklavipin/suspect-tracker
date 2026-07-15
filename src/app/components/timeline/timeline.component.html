@@ -1,0 +1,35 @@
+<section class="timeline" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">Movement timeline</h2>
+  @for (event of events(); track event.id) {
+    <article class="timeline__event">
+      <dl class="timeline__details">
+        <div class="timeline__detail">
+          <dt><span aria-hidden="true">&#128336;</span> Time</dt>
+          <dd><time [dateTime]="event.timestamp">{{ event.timestamp | date: 'medium' }}</time></dd>
+        </div>
+        <div class="timeline__detail">
+          <dt><span aria-hidden="true">&#128205;</span> Area</dt>
+          <dd>{{ event.area }}, {{ event.city }}</dd>
+        </div>
+        <div class="timeline__detail">
+          <dt><span aria-hidden="true">&#128506;</span> Latitude</dt>
+          <dd>{{ event.latitude | number: '1.4-6' }}</dd>
+        </div>
+        <div class="timeline__detail">
+          <dt><span aria-hidden="true">&#128506;</span> Longitude</dt>
+          <dd>{{ event.longitude | number: '1.4-6' }}</dd>
+        </div>
+        <div class="timeline__detail">
+          <dt><span aria-hidden="true">&#128737;</span> Inside geofence</dt>
+          <dd [class.timeline__geofence--inside]="event.insideGeofence" [class.timeline__geofence--outside]="!event.insideGeofence">
+            {{ event.insideGeofence ? 'Yes' : 'No' }}
+          </dd>
+        </div>
+        <div class="timeline__detail">
+          <dt><span aria-hidden="true">&#8596;</span> Distance from crime scene</dt>
+          <dd>{{ formatDistance(event.distanceFromCrimeScene) }}</dd>
+        </div>
+      </dl>
+    </article>
+  } @empty { <p>No movements match the filters.</p> }
+</section>

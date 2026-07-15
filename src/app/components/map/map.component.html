@@ -1,0 +1,10 @@
+<section class="map-panel" aria-label="Suspect movement map" [attr.aria-busy]="isLoading()">
+  @if (errorMessage(); as errorMessage) {
+    <p class="map-panel__message" role="alert">{{ errorMessage }}</p>
+  } @else {
+    <div #mapHost class="map-panel__canvas" role="application" aria-label="OpenStreetMap investigation map"></div>
+    @if (isLoading()) {
+      <p class="map-panel__message" role="status">Loading investigation map…</p>
+    }
+  }
+</section>

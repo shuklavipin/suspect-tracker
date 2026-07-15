@@ -1,0 +1,32 @@
+<main class="investigation-dashboard">
+  <header class="investigation-dashboard__header" aria-labelledby="application-title">
+    <div>
+      <p class="investigation-dashboard__eyebrow">Police investigation command center</p>
+      <h1 id="application-title">{{ title() }}</h1>
+      <p>Real-time movement intelligence and crime-location correlation.</p>
+    </div>
+    <span class="investigation-dashboard__status"><span aria-hidden="true">●</span> System operational</span>
+  </header>
+
+  <section class="investigation-dashboard__filters" aria-label="Investigation controls">
+    <app-filters />
+  </section>
+
+  <section class="investigation-dashboard__workspace" aria-label="Investigation workspace">
+    <aside class="investigation-dashboard__suspects">
+      <app-suspect-list />
+    </aside>
+    <section class="investigation-dashboard__map" aria-label="Live investigation map">
+      <app-map />
+    </section>
+    <aside class="investigation-dashboard__timeline">
+      <app-timeline />
+    </aside>
+  </section>
+
+  <footer class="investigation-dashboard__summary">
+    <app-dashboard-summary />
+  </footer>
+</main>
+
+<router-outlet />

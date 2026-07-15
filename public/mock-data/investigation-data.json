@@ -1,0 +1,36 @@
+{
+  "suspects": [
+    {
+      "id": "sus-001",
+      "name": "Alex Morgan",
+      "mobile": "+91 98765 43210",
+      "imageUrl": "assets/images/sus-001.jpg",
+      "status": "wanted",
+      "age": 34,
+      "vehicleNumber": "DL 01 AB 1234",
+      "occupation": "Freelance driver"
+    }
+  ],
+  "movementEvents": [
+    {
+      "id": "mov-001",
+      "suspectId": "sus-001",
+      "observedAt": "2026-07-11T20:14:00Z",
+      "location": { "latitude": 28.6139, "longitude": 77.2090 },
+      "source": "cctv",
+      "confidence": 0.92
+    }
+  ],
+  "crimeLocations": [
+    {
+      "id": "crime-001",
+      "title": "Connaught Place Burglary",
+      "latitude": 28.6129,
+      "longitude": 77.2295,
+      "radius": 250,
+      "crimeType": "Burglary",
+      "severity": "high",
+      "crimeTime": "2026-07-11T20:30:00Z"
+    }
+  ]
+}

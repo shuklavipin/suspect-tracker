@@ -1,0 +1,32 @@
+<section class="dashboard-summary" aria-label="Investigation dashboard summary">
+  <article class="dashboard-summary__card">
+    <span class="dashboard-summary__icon" aria-hidden="true">&#128101;</span>
+    <span>Total suspects</span>
+    <strong>{{ totalSuspects() }}</strong>
+  </article>
+  <article class="dashboard-summary__card">
+    <span class="dashboard-summary__icon" aria-hidden="true">&#128205;</span>
+    <span>Total crime locations</span>
+    <strong>{{ totalCrimeLocations() }}</strong>
+  </article>
+  <article class="dashboard-summary__card dashboard-summary__card--alert">
+    <span class="dashboard-summary__icon" aria-hidden="true">&#128737;</span>
+    <span>Geofence hits</span>
+    <strong>{{ geofenceHits() }}</strong>
+  </article>
+  <article class="dashboard-summary__card dashboard-summary__card--alert">
+    <span class="dashboard-summary__icon" aria-hidden="true">&#9888;</span>
+    <span>Suspicious visits</span>
+    <strong>{{ suspiciousVisits() }}</strong>
+  </article>
+  <article class="dashboard-summary__card">
+    <span class="dashboard-summary__icon" aria-hidden="true">&#10003;</span>
+    <span>Normal visits</span>
+    <strong>{{ normalVisits() }}</strong>
+  </article>
+  <article class="dashboard-summary__card dashboard-summary__card--risk">
+    <span class="dashboard-summary__icon" aria-hidden="true">&#127919;</span>
+    <span>Highest risk suspect</span>
+    <strong>{{ highestRiskSuspect() }}</strong>
+  </article>
+</section>

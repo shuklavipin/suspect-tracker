@@ -1,0 +1,14 @@
+<section class="suspect-list" aria-labelledby="suspect-list-title">
+  <h2 id="suspect-list-title">Suspects</h2>
+  @for (suspect of suspects(); track suspect.id) {
+    <article class="suspect-list__item">
+      <div class="suspect-list__heading">
+        <strong>{{ suspect.name }}</strong>
+        <span class="suspect-list__risk suspect-list__risk--{{ suspect.risk.level }}">{{ suspect.risk.level }} risk</span>
+      </div>
+      <span>{{ suspect.mobile }}</span>
+      <span>{{ suspect.status }}</span>
+      <span class="suspect-list__score">Risk score: {{ suspect.risk.score }}/100</span>
+    </article>
+  } @empty { <p>No suspects match the filters.</p> }
+</section>

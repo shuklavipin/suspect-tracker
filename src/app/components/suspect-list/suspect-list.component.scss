@@ -1,0 +1,12 @@
+.suspect-list { padding: 1rem; border: 1px solid var(--border-subtle); border-radius: .75rem; background: var(--surface-raised); box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / 15%); }
+h2 { margin: 0 0 .75rem; color: #f8fbff; font-size: 1rem; }
+p { margin: 0; color: var(--text-secondary); }
+.suspect-list__item { display: grid; gap: .25rem; padding: .875rem 0; border-top: 1px solid var(--border-subtle); }
+.suspect-list__item strong { color: #f8fbff; }
+.suspect-list__item span { color: var(--text-secondary); font-size: .8125rem; }
+.suspect-list__heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.suspect-list__risk { padding: .1875rem .5rem; border-radius: 999px; font-size: .6875rem !important; font-weight: 800; text-transform: uppercase; }
+.suspect-list__risk--low { background: rgb(38 202 129 / 16%); color: #6ce7b3 !important; }
+.suspect-list__risk--medium { background: rgb(247 144 9 / 16%); color: #fdb022 !important; }
+.suspect-list__risk--high { background: rgb(240 68 56 / 16%); color: #fda29b !important; }
+.suspect-list__score { color: var(--accent-emphasis) !important; font-weight: 700; }
